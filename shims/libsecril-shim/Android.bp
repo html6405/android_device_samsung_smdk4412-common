@@ -4,6 +4,10 @@ package {
 
 cc_library_shared {
     name: "libsecril-shim",
+    enabled: select(soong_config_variable("samsung_libril", "use_qcom_legacy_libril"), {
+        "true": false,
+        default: true,
+    }),
     vendor: true,
     srcs: [
         "proto/pb_common.cpp",

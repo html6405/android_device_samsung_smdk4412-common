@@ -196,7 +196,11 @@ endif
 endif
 endif
 
+ifeq ($(TARGET_DEVICE),n8020)
+$(call soong_config_set,samsung_libril,use_qcom_legacy_libril,true)
+else
 $(call soong_config_set,samsung_libril,build_libril,$(SAMSUNG_LIBRIL_BUILD))
+endif
 $(call soong_config_set,samsung_libril,samsung_libril_modem_type,$(BOARD_MODEM_TYPE))
 $(call soong_config_set,samsung_libril,multi_sim,$(if $(filter 2,$(SIM_COUNT)),true,false))
 $(call soong_config_set,samsung_libril,needs_video_call_field,$(if $(filter true,$(BOARD_MODEM_NEEDS_VIDEO_CALL_FIELD)),true,false))
