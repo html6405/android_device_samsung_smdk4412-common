@@ -20,6 +20,7 @@ cc_library_shared {
     // Re-export current libcutils symbols to the legacy RIL dependency.
     ldflags: ["-Wl,--no-as-needed"],
     srcs: [
+        "atomic_compat.cpp",
         "strdup16to8.cpp",
         "strdup8to16.cpp",
     ],
