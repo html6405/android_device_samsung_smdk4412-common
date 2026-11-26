@@ -5,3 +5,7 @@ genfscon proc /sys/vm/min_free_kbytes               u:object_r:proc_vm:s0
 
 genfscon proc /sys/vm/swappiness                    u:object_r:proc_vm:s0
 genfscon proc /sys/vm/vfs_cache_pressure            u:object_r:proc_vm:s0
+
+# Double-tap-to-wake on supported Exynos4 touch drivers.
+genfscon sysfs /devices/virtual/sec/tsp/dt2w_enable u:object_r:sysfs_dt2w:s0
+genfscon sysfs /devices/virtual/sec/tsp/dt2w_timeout u:object_r:sysfs_dt2w:s0
