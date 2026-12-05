@@ -90,9 +90,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	ro.iorapd.enable=false
 
 
+ifneq ($(TARGET_PRODUCT),lineage_n8020)
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/param.sh:vendor/bin/param.sh \
     $(COMMON_PATH)/configs/param.rc:vendor/etc/init/param.rc
+endif
 
 # Gps
 ifeq ($(filter lineage_n8020 lineage_n5120 lineage_i9305 lineage_t0lte,$(TARGET_PRODUCT)),)
