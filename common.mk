@@ -95,8 +95,11 @@ PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/param.rc:vendor/etc/init/param.rc
 
 # Gps
+ifeq ($(filter lineage_n8020 lineage_n5120 lineage_i9305 lineage_t0lte,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES += \
-    $(COMMON_PATH)/configs/gps.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/gps.conf \
+    $(COMMON_PATH)/configs/gps.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/gps.conf
+endif
+PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/gps_debug.conf:$(TARGET_COPY_OUT_SYSTEM)/etc/gps_debug.conf
 
 # USB
