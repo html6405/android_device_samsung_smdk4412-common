@@ -140,6 +140,9 @@ PRODUCT_PACKAGES += \
     libbt-vendor
 
 # Graphics
+# Opt in to the legacy Exynos ION allocation/import ABI for the system heap.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.ion.legacy_heap_mask=1
+
 PRODUCT_PACKAGES += \
     AdvancedDisplay \
     android.hardware.graphics.allocator@2.0-impl-exynos4 \

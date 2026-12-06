@@ -16,3 +16,4 @@ allow vendor_init wifi_data_file:file create_file_perms;
 allow vendor_init proc_vm:file rw_file_perms;
 allow vendor_init proc_extra_free_kbytes:file rw_file_perms;
 allow vendor_init proc_drop_caches:file rw_file_perms;
+set_prop(vendor_init, vendor_exynos4_legacy_ion_prop)

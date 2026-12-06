@@ -1,0 +1,3 @@
+get_prop(mediaswcodec, vendor_exynos4_legacy_ion_prop)
+# The legacy ION client opens /dev/ion read-write.
+allow mediaswcodec ion_device:chr_file write;

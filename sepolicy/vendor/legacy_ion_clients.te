@@ -1,0 +1,4 @@
+get_prop(mediaserver, vendor_exynos4_legacy_ion_prop)
+get_prop(system_server, vendor_exynos4_legacy_ion_prop)
+get_prop(platform_app, vendor_exynos4_legacy_ion_prop)
+get_prop(untrusted_app, vendor_exynos4_legacy_ion_prop)
