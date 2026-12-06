@@ -257,7 +257,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles.xml \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml \
-    $(COMMON_PATH)/configs/media_codecs.xml:vendor/etc/media_codecs.xml \
+    $(if $(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/media_codecs_tablet.xml,$(COMMON_PATH)/configs/media_codecs.xml):vendor/etc/media_codecs.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:vendor/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:vendor/etc/media_codecs_google_telephony.xml \
     $(COMMON_PATH)/configs/media_codecs_google_video_le.xml:vendor/etc/media_codecs_google_video_le.xml \
