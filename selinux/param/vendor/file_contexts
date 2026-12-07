@@ -1,0 +1,5 @@
+/vendor/bin/param\.sh                                      u:object_r:param_exec:s0
+/dev/block/platform/dw_mmc/by-name/PARAM                   u:object_r:param_logo_block_device:s0
+/data/vendor/param-logo(/.*)?                              u:object_r:param_logo_data_file:s0
+/data/vendor/param(/.*)?                                   u:object_r:param_legacy_backup_file:s0
+/data/param\.bin                                            u:object_r:param_legacy_backup_file:s0
