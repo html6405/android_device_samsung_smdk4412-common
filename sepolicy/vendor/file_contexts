@@ -21,7 +21,8 @@
 /dev/__cbd_msg_                                                  u:object_r:cbd_device:s0
 
 # Block labeling
-ifelse(target_exynos4_partition_layout, `n8020', `', `
+ifelse(target_exynos4_partition_layout, `n8020', `',
+       target_exynos4_partition_layout, `n5120', `', `
 /dev/block/mmcblk0p3                                             u:object_r:efs_block_device:s0
 /dev/block/mmcblk0p7                                             u:object_r:efs_block_device:s0
 /dev/block/mmcblk0p8                                             u:object_r:cache_block_device:s0
