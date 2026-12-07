@@ -1,0 +1,31 @@
+on post-fs-data
+    mkdir /data/vendor/param-logo 0700 root root
+    restorecon_recursive /data/vendor/param-logo
+    restorecon /data/param.bin
+
+service param /vendor/bin/param.sh install
+    class main
+    stdio_to_kmsg
+    user root
+    group root radio
+    disabled
+    oneshot
+
+service param_restore /vendor/bin/param.sh restore
+    class main
+    stdio_to_kmsg
+    user root
+    group root radio
+    disabled
+    oneshot
+
+service param_disable /vendor/bin/param.sh disable
+    class main
+    stdio_to_kmsg
+    user root
+    group root radio
+    disabled
+    oneshot
+
+on property:sys.boot_completed=1
+    start param
