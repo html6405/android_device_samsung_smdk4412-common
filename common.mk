@@ -143,7 +143,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(COMMON_PATH)/audio/silence.wav:vendor/etc/sound/silence.wav \
-    $(if $(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/audio_policy_configuration.xml,$(COMMON_PATH)/configs/audio_policy_configuration.xml):$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(COMMON_PATH)/configs/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration_7_0.xml \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
     $(COMMON_PATH)/configs/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
@@ -274,7 +274,7 @@ PRODUCT_PROPERTY_OVERRIDES += debug.stagefright.ccodec=1
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles.xml \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml \
-    $(if $(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/media_codecs_tablet.xml,$(COMMON_PATH)/configs/media_codecs.xml):vendor/etc/media_codecs.xml \
+    $(COMMON_PATH)/configs/media_codecs.xml:vendor/etc/media_codecs.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:vendor/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:vendor/etc/media_codecs_google_telephony.xml \
     $(COMMON_PATH)/configs/media_codecs_google_video_le.xml:vendor/etc/media_codecs_google_video_le.xml \
