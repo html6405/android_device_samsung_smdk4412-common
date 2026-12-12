@@ -90,7 +90,11 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	ro.iorapd.enable=false
 
 
-ifneq ($(TARGET_PRODUCT),lineage_n8020)
+ifneq ($(filter lineage_n8000 lineage_n8010 lineage_n8020 lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),)
+PRODUCT_COPY_FILES += \
+    $(COMMON_PATH)/configs/param-logo.sh:vendor/bin/param.sh \
+    $(COMMON_PATH)/configs/param-logo.rc:vendor/etc/init/param.rc
+else
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/param.sh:vendor/bin/param.sh \
     $(COMMON_PATH)/configs/param.rc:vendor/etc/init/param.rc
