@@ -122,8 +122,15 @@ bool isTablet() {
 } // namespace
 
 const SensorProfile &sensorProfile(int cameraId) {
-  if (cameraId == 0)
-    return isTablet() ? kRearTablet : kRearPhone;
+  if (cameraId == 0) {
+    static const SensorProfile rear = [] {
+      SensorProfile profile = isTablet() ? kRearTablet : kRearPhone;
+      profile.flash = profile.flash
+          && android::base::GetBoolProperty("ro.vendor.camera.flash.available", true);
+      return profile;
+    }();
+    return rear;
+  }
   return isTablet() ? kFrontTablet : kFrontPhone;
 }
 
