@@ -601,26 +601,8 @@ on property:ro.persistent_properties.ready=true && property:ro.debuggable=1
     start persistentLogging
 
 on property:debug.tracing.screen_state=1
-    start vendor.wifikiller
     write /proc/sys/vm/compact_memory 1
     write /proc/sys/vm/drop_caches 3
-
-on property:debug.tracing.screen_state=2
-    start vendor.wifienabler
-
-service vendor.wifikiller /vendor/bin/wifikiller.sh
-    class main
-    user root
-    group root
-    oneshot
-    disabled
-    seclabel u:r:wifi_killer_enabler:s0
-
-service vendor.wifienabler /vendor/bin/wifienabler.sh
-    class main
-    oneshot
-    disabled
-    seclabel u:r:wifi_killer_enabler:s0
 
 import /vendor/etc/init/hw/init.smdk4x12.usb.rc
 import /vendor/etc/init/hw/init.trace.rc

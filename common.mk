@@ -317,8 +317,8 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi.hostapd-V1-ndk
 
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/wifikiller.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifikiller.sh \
-	$(LOCAL_PATH)/configs/wifienabler.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifienabler.sh
+	$(LOCAL_PATH)/configs/wifi-sleep.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/wifi-sleep.rc \
+	$(LOCAL_PATH)/configs/exynos-wifi-sleep.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/exynos-wifi-sleep.sh
 
 # Bluetooth
 PRODUCT_COPY_FILES += \

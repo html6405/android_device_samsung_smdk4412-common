@@ -77,8 +77,6 @@ ifelse(target_exynos4_partition_layout, `n8020', `',
 /vendor/bin/cbd                                                  u:object_r:cpboot-daemon_exec:s0
 /(vendor|system/vendor)/bin/macloader                                            u:object_r:macloader_exec:s0
 /vendor/bin/glgps                                         u:object_r:glgps_exec:s0
-/vendor/bin/wifikiller.sh                                  u:object_r:wifi_killer_enabler_exec:s0
-/vendor/bin/wifienabler.sh                                  u:object_r:wifi_killer_enabler_exec:s0
 
 /dev/exynos-mem							 u:object_r:video_device:s0
 /data/ISP_CV							 u:object_r:camera_data_file:s0

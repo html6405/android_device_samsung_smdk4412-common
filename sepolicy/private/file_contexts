@@ -7,3 +7,5 @@
 
 # CPU
 /sys/devices/system/cpu(/.*)?                                                         u:object_r:sysfs_devices_system_cpu:s0
+
+/system_ext/bin/exynos-wifi-sleep\.sh -- u:object_r:exynos_wifi_sleep_exec:s0
