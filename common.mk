@@ -53,9 +53,6 @@ PRODUCT_COPY_FILES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/prebuilt/parted:vendor/bin/parted \
 
-# prebuild apps
-PRODUCT_PACKAGES += \
-	AuroraStore
 # Mali-400 needs ES2 fallback during Chromium GPU capability collection.
 PRODUCT_PACKAGES += exynos4_webview_gles2
 
