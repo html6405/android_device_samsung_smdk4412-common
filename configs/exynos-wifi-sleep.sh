@@ -1,2 +1,2 @@
 #!/system/bin/sh
-exec /system/bin/cmd wifi set-wifi-enabled "$1"
+exec /system_ext/bin/exynos4-wifi-cmd wifi set-wifi-enabled "$1"

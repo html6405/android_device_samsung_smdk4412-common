@@ -316,6 +316,8 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi.supplicant-V1-ndk \
     android.hardware.wifi.hostapd-V1-ndk
 
+PRODUCT_PACKAGES += exynos4-wifi-cmd
+
 PRODUCT_COPY_FILES += \
 	$(LOCAL_PATH)/configs/wifi-sleep.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/wifi-sleep.rc \
 	$(LOCAL_PATH)/configs/exynos-wifi-sleep.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/exynos-wifi-sleep.sh
