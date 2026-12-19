@@ -57,7 +57,7 @@ on property:sys.boot_completed=1
     # ActivityManager supplies LMK minfree/adj targets through lmkd.
     # Do not overwrite its thresholds after boot.
 
-    write /proc/sys/vm/dirty_expire_centisecs 5000
+    write /proc/sys/vm/dirty_expire_centisecs 500
     write /proc/sys/vm/dirty_writeback_centisecs 2000 #500 common
     write /proc/sys/vm/dirty_background_ratio 10
 
