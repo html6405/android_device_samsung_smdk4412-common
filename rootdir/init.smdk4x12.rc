@@ -562,7 +562,12 @@ on property:sys.boot_completed=1
         write /sys/devices/system/cpu/cpufreq/dynamic/min_cpu_lock 2
         write /sys/devices/system/cpu/cpufreq/pegasusq/min_cpu_lock 2
 
-# rerun macloader to fix wifi after hotspot
+# Init queues this after post-fs-data and before zygote-start. Select the
+# WLAN calibration after EFS relabeling and before Android enables Wi-Fi.
+on load_bpf_programs
+    exec_start macloader
+
+# Retry after driver startup and when switching back from hotspot.
 on property:wlan.driver.status=ok
 	start macloader
 
@@ -578,6 +583,7 @@ service charger /system/bin/charger
 service macloader /vendor/bin/macloader
     class late_start
     oneshot
+    timeout_period 5
     seclabel u:r:macloader:s0
 
 # Workaround for broken incall audio
