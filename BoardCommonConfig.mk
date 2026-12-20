@@ -196,7 +196,7 @@ endif
 endif
 endif
 
-ifeq ($(TARGET_DEVICE),n8020)
+ifneq ($(filter n8020 n5120,$(TARGET_DEVICE)),)
 $(call soong_config_set,samsung_libril,use_qcom_legacy_libril,true)
 else
 $(call soong_config_set,samsung_libril,build_libril,$(SAMSUNG_LIBRIL_BUILD))

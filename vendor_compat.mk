@@ -14,8 +14,8 @@ PRODUCT_COPY_FILES := $(filter-out \
     %:system/lib/egl/libGLESv2_mali.so, \
     $(PRODUCT_COPY_FILES))
 
-# Wi-Fi-only variants do not need the legacy RIL libcutils copy.
-ifneq ($(filter lineage_n8010 lineage_n8013 lineage_n5110,$(TARGET_PRODUCT)),)
+# Wi-Fi variants and the N5120 with a source-built RIL shim do not need the legacy blob.
+ifneq ($(filter lineage_n8010 lineage_n8013 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES := $(filter-out %:vendor/lib/libcutils-v29.so,$(PRODUCT_COPY_FILES))
 endif
 
