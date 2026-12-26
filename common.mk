@@ -18,6 +18,11 @@ COMMON_PATH := device/samsung/smdk4412-common
 
 DEVICE_PACKAGE_OVERLAYS := $(COMMON_PATH)/overlay
 
+# I9300, I9305, N7100 and t0lte already opt in through their board overlays.
+ifneq ($(filter lineage_n8000 lineage_n8020 lineage_n5100 lineage_n5120,$(TARGET_PRODUCT)),)
+DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay-analog-dock-call
+endif
+
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk
 
@@ -119,7 +124,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(COMMON_PATH)/audio/silence.wav:vendor/etc/sound/silence.wav \
-    $(if $(filter lineage_i9300 lineage_t0lte lineage_n7100,$(TARGET_PRODUCT)),$(COMMON_PATH)/configs/audio_policy_configuration_analog_dock.xml,$(if $(filter lineage_n5100 lineage_n5110 lineage_n5120 lineage_i9305,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/audio_policy_configuration.xml,$(COMMON_PATH)/configs/audio_policy_configuration.xml)):$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(if $(filter lineage_i9300 lineage_t0lte lineage_n7100 lineage_n5100 lineage_n5120 lineage_i9305,$(TARGET_PRODUCT)),$(COMMON_PATH)/configs/audio_policy_configuration_analog_dock.xml,$(if $(filter lineage_n5110,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/audio_policy_configuration.xml,$(COMMON_PATH)/configs/audio_policy_configuration.xml)):$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration_7_0.xml \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
     $(COMMON_PATH)/configs/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
