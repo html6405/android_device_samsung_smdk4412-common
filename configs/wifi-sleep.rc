@@ -1,0 +1,6 @@
+# cmd wifi uses the Wi-Fi framework service and must run on the system side.
+on property:debug.tracing.screen_state=1 && property:vendor.wifikiller=on
+    exec_background u:r:exynos_wifi_sleep:s0 root root -- /system_ext/bin/exynos-wifi-sleep.sh disabled
+
+on property:debug.tracing.screen_state=2 && property:vendor.wifikiller=on
+    exec_background u:r:exynos_wifi_sleep:s0 root root -- /system_ext/bin/exynos-wifi-sleep.sh enabled

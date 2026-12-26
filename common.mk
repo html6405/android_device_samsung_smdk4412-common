@@ -18,6 +18,11 @@ COMMON_PATH := device/samsung/smdk4412-common
 
 DEVICE_PACKAGE_OVERLAYS := $(COMMON_PATH)/overlay
 
+# I9300, I9305, N7100 and t0lte already opt in through their board overlays.
+ifneq ($(filter lineage_n8000 lineage_n8020 lineage_n5100 lineage_n5120,$(TARGET_PRODUCT)),)
+DEVICE_PACKAGE_OVERLAYS += $(COMMON_PATH)/overlay-analog-dock-call
+endif
+
 # Vendor properties
 -include $(LOCAL_PATH)/vendor_prop.mk
 
@@ -59,11 +64,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 	ro.iorapd.enable=false
 
 
-ifneq ($(filter lineage_n8000 lineage_n8010 lineage_n8013,$(TARGET_PRODUCT)),)
-PRODUCT_COPY_FILES += \
-    device/samsung/n80xx-common/configs/param.sh:vendor/bin/param.sh \
-    device/samsung/n80xx-common/configs/param.rc:vendor/etc/init/param.rc
-else ifeq ($(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),)
+ifeq ($(filter lineage_n8000 lineage_n8010 lineage_n8013 lineage_n8020 lineage_n5100 lineage_n5110 lineage_n5120 lineage_i9300 lineage_i9305 lineage_t0lte,$(TARGET_PRODUCT)),)
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/param.sh:vendor/bin/param.sh \
     $(COMMON_PATH)/configs/param.rc:vendor/etc/init/param.rc
@@ -123,7 +124,7 @@ PRODUCT_PACKAGES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/audio_effects.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_effects.xml \
     $(COMMON_PATH)/audio/silence.wav:vendor/etc/sound/silence.wav \
-    $(COMMON_PATH)/configs/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
+    $(if $(filter lineage_i9300 lineage_t0lte lineage_n7100 lineage_n5100 lineage_n5120 lineage_i9305,$(TARGET_PRODUCT)),$(COMMON_PATH)/configs/audio_policy_configuration_analog_dock.xml,$(if $(filter lineage_n5110,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/audio_policy_configuration.xml,$(COMMON_PATH)/configs/audio_policy_configuration.xml)):$(TARGET_COPY_OUT_VENDOR)/etc/audio_policy_configuration.xml \
     frameworks/av/services/audiopolicy/config/a2dp_in_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/a2dp_in_audio_policy_configuration_7_0.xml \
     frameworks/av/services/audiopolicy/config/bluetooth_audio_policy_configuration_7_0.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_audio_policy_configuration_7_0.xml \
     $(COMMON_PATH)/configs/usb_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/usb_audio_policy_configuration.xml \
@@ -140,6 +141,9 @@ PRODUCT_PACKAGES += \
     libbt-vendor
 
 # Graphics
+# Opt in to the legacy Exynos ION allocation/import ABI for the system heap.
+PRODUCT_VENDOR_PROPERTIES += ro.vendor.ion.legacy_heap_mask=1
+
 PRODUCT_PACKAGES += \
     AdvancedDisplay \
     android.hardware.graphics.allocator@2.0-impl-exynos4 \
@@ -254,7 +258,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_COPY_FILES += \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles.xml \
     $(COMMON_PATH)/configs/media_profiles.xml:vendor/etc/media_profiles_V1_0.xml \
-    $(COMMON_PATH)/configs/media_codecs.xml:vendor/etc/media_codecs.xml \
+    $(if $(filter lineage_n5100 lineage_n5110 lineage_n5120,$(TARGET_PRODUCT)),device/samsung/kona-common/configs/media_codecs_tablet.xml,$(COMMON_PATH)/configs/media_codecs.xml):vendor/etc/media_codecs.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_audio.xml:vendor/etc/media_codecs_google_audio.xml \
     frameworks/av/media/libstagefright/data/media_codecs_google_telephony.xml:vendor/etc/media_codecs_google_telephony.xml \
     $(COMMON_PATH)/configs/media_codecs_google_video_le.xml:vendor/etc/media_codecs_google_video_le.xml \
@@ -317,9 +321,11 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi.supplicant-V1-ndk \
     android.hardware.wifi.hostapd-V1-ndk
 
+PRODUCT_PACKAGES += exynos4-wifi-cmd
+
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/wifikiller.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifikiller.sh \
-	$(LOCAL_PATH)/configs/wifienabler.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifienabler.sh
+	$(LOCAL_PATH)/configs/wifi-sleep.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/wifi-sleep.rc \
+	$(LOCAL_PATH)/configs/exynos-wifi-sleep.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/exynos-wifi-sleep.sh
 
 # Bluetooth
 PRODUCT_COPY_FILES += \

@@ -44,3 +44,4 @@ ro.build.product                                                 u:object_r:vend
 ro.product.device                                                u:object_r:vendor_default_prop:s0
 sys.power.cpufreq_max_limit                                      u:object_r:vendor_default_prop:s0
 vendor.wifikiller                                                u:object_r:vendor_default_prop:s0
+ro.vendor.ion.legacy_heap_mask u:object_r:vendor_exynos4_legacy_ion_prop:s0 exact int

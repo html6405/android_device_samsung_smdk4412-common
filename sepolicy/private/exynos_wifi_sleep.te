@@ -1,0 +1,10 @@
+type exynos_wifi_sleep, domain, coredomain;
+type exynos_wifi_sleep_exec, exec_type, file_type, system_file_type;
+type exynos4_wifi_cmd_exec, exec_type, file_type, system_file_type;
+
+init_daemon_domain(exynos_wifi_sleep)
+allow exynos_wifi_sleep shell_exec:file rx_file_perms;
+allow exynos_wifi_sleep exynos4_wifi_cmd_exec:file rx_file_perms;
+binder_use(exynos_wifi_sleep)
+binder_call(exynos_wifi_sleep, system_server)
+allow exynos_wifi_sleep wifi_service:service_manager find;
