@@ -79,9 +79,9 @@ PRODUCT_PROPERTY_OVERRIDES += \
 PRODUCT_PACKAGES += \
     disable_configstore
 
-# Disable multiuser feature
+# Disable multiuser by default unless the device opts in.
 PRODUCT_PROPERTY_OVERRIDES += \
-    fw.max_users=1
+    fw.max_users?=1
 
 # APEX
 PRODUCT_COMPRESSED_APEX := false
@@ -345,9 +345,11 @@ PRODUCT_PACKAGES += \
     android.hardware.wifi.supplicant-V1-ndk \
     android.hardware.wifi.hostapd-V1-ndk
 
+PRODUCT_PACKAGES += exynos4-wifi-cmd
+
 PRODUCT_COPY_FILES += \
-	$(LOCAL_PATH)/configs/wifikiller.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifikiller.sh \
-	$(LOCAL_PATH)/configs/wifienabler.sh:$(TARGET_COPY_OUT_VENDOR)/bin/wifienabler.sh
+	$(LOCAL_PATH)/configs/wifi-sleep.rc:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/init/wifi-sleep.rc \
+	$(LOCAL_PATH)/configs/exynos-wifi-sleep.sh:$(TARGET_COPY_OUT_SYSTEM_EXT)/bin/exynos-wifi-sleep.sh
 
 # Bluetooth
 PRODUCT_COPY_FILES += \
