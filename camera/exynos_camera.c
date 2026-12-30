@@ -1975,12 +1975,24 @@ void *exynos_camera_capture_thread(void *data)
 		 */
 		usleep(100);
 	}
-	exynos_camera->capture_thread_running = 1;
 	pthread_mutex_lock(&exynos_camera->capture_lock_mutex);
 
 	while (exynos_camera->capture_thread_enabled) {
-		while (exynos_camera->capture_enabled) {
+		while (exynos_camera->capture_enabled && exynos_camera->capture_thread_enabled) {
+			/*
+			 * Mark the capture as busy and re-check, so that
+			 * capture_stop never frees buffers or streams off while a
+			 * frame is being processed here (SIGSEGV in stop_preview).
+			 */
+			exynos_camera->capture_busy = 1;
+			__sync_synchronize();
+			if (!exynos_camera->capture_enabled) {
+				exynos_camera->capture_busy = 0;
+				break;
+			}
 			rc = exynos_camera_capture(exynos_camera);
+			__sync_synchronize();
+			exynos_camera->capture_busy = 0;
 			if (rc < 0) {
 				ALOGE("%s: Unable to capture", __func__);
 				break;
@@ -1988,8 +2000,11 @@ void *exynos_camera_capture_thread(void *data)
 			// Wait a bit to let others lock the mutex if they need to
 			usleep(10);
 		}
+		if (exynos_camera->capture_thread_enabled)
+			usleep(1000);
 	}
 
+	__sync_synchronize();
 	exynos_camera->capture_thread_running = 0;
 	ALOGE("%s: Exiting thread", __func__);
 
@@ -2043,10 +2058,15 @@ int exynos_camera_capture_thread_start(struct exynos_camera *exynos_camera)
 	pthread_attr_setdetachstate(&thread_attr, PTHREAD_CREATE_DETACHED);
 
 	exynos_camera->capture_thread_enabled = 1;
+	exynos_camera->capture_busy = 0;
+	exynos_camera->capture_thread_running = 1;
+	__sync_synchronize();
 
 	rc = pthread_create(&exynos_camera->capture_thread, &thread_attr, exynos_camera_capture_thread, (void *) exynos_camera);
-	if (rc < 0) {
+	if (rc != 0) {
 		ALOGE("%s: Unable to create thread", __func__);
+		exynos_camera->capture_thread_enabled = 0;
+		exynos_camera->capture_thread_running = 0;
 		goto error;
 	}
 
@@ -2082,20 +2102,22 @@ void exynos_camera_capture_thread_stop(struct exynos_camera *exynos_camera)
 
 	pthread_mutex_unlock(&exynos_camera->capture_lock_mutex);
 
-	// Wait for the thread to end
+	// Wait for the thread to end (poll() inside a capture can take up to 1 s)
 	i = 0;
+	__sync_synchronize();
 	while (exynos_camera->capture_thread_running) {
-		if (i++ > 10000) {
+		if (i++ > 50000) {
 			ALOGE("Capture thread is taking too long to end, something is going wrong");
 			break;
 		}
 		usleep(100);
+		__sync_synchronize();
 	}
 
-	if (exynos_camera->capture_enabled) {
-		pthread_mutex_lock(&exynos_camera->capture_mutex);
-		exynos_camera_capture_stop(exynos_camera);
-		pthread_mutex_unlock(&exynos_camera->capture_mutex);
+	if (exynos_camera->capture_thread_running) {
+		// Destroying the mutexes now would crash the thread later
+		ALOGE("%s: capture thread still running, keeping its mutexes", __func__);
+		return;
 	}
 
 	pthread_mutex_destroy(&exynos_camera->capture_mutex);
@@ -2380,6 +2402,16 @@ void exynos_camera_capture_stop(struct exynos_camera *exynos_camera)
 		ALOGE("Capture was already stopped!");
 		return;
 	}
+
+	// Let the capture thread finish the frame it is working on
+	exynos_camera->capture_enabled = 0;
+	__sync_synchronize();
+	for (i = 0; exynos_camera->capture_busy && i < 30000; i++) {
+		usleep(100);
+		__sync_synchronize();
+	}
+	if (exynos_camera->capture_busy)
+		ALOGE("%s: capture still busy after 3 s", __func__);
 
 	if (!exynos_camera->camera_fimc_is) {
 		ALOGD("Disabling hybrid capture");
