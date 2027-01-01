@@ -323,6 +323,7 @@ struct exynos_camera {
 	int capture_thread_enabled;
 
 	int capture_enabled;
+	volatile int capture_busy;
 	struct exynos_exif exif;
 	camera_memory_t *capture_memory;
 	int capture_memory_address;

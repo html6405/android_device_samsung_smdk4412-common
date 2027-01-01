@@ -17,3 +17,5 @@ SCO_I2SPCM_IF_CLOCK_RATE = 0
 SCO_PCM_IF_CLOCK_RATE = 0
 PCM_DATA_FMT_FILL_METHOD = 3
 PCM_DATA_FMT_FILL_NUM = 3
+# BCM4334 sleep mode off: the controller did not wake after ~300 ms idle (HCI timeout 0x080f)
+LPM_SLEEP_MODE = 0
